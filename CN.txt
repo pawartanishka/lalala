@@ -1,0 +1,1979 @@
+///// assignment 1: Line Encoding
+#include<iostream>
+using namespace std;
+void unipolar(string bit){
+    cout<<"+V";
+    for(char b: bit){
+        if(b=='1'){
+            cout<<"|____";
+        }
+        else{
+            cout<<"|    ";
+        }
+        
+    }cout<<endl;
+    cout<<"0V";
+    for(char b: bit){
+        if(b=='1'){
+            cout<<"|____";
+        }
+        else{
+            cout<<"|____";
+        }
+    } cout<<endl;
+    cout<<"-V";
+    for(char b: bit){
+        if(b=='1'){
+            cout<<"|    ";
+        }
+        else{
+            cout<<"|    ";
+        }
+    } cout<<endl;
+}
+
+//nrzl
+void nrzl(string bit){
+     cout<<"+V";
+    for(char b: bit){
+        if(b=='0'){
+            cout<<"|____";
+        }
+        else{
+            cout<<"|    ";
+        }
+        
+    }cout<<endl;
+    cout<<"0V";
+    for(char b: bit){
+        if(b=='1'){
+            cout<<"|____";
+        }
+        else{
+            cout<<"|____";
+        }
+    } cout<<endl;
+    cout<<"-V";
+    for(char b: bit){
+        if(b=='1'){
+            cout<<"|____";
+        }
+        else{
+            cout<<"|    ";
+        }
+    } cout<<endl;
+}
+
+
+//nrz-i
+void nrzi(string bit){
+    int signal[20];
+    int lvl=1;
+    int n=bit.length();
+
+    for(int i=0;i<n;i++){
+        if(bit[i]=='1')
+            lvl=!lvl;
+        signal[i]=lvl;
+        
+    }
+
+    cout<<"+v";
+    for(int i=0;i<n;i++){
+        if(signal[i]==1){
+            cout<<"____";
+        }
+        else{
+            cout<<"    ";
+        }
+
+        if(i<n-1) cout<<"|";
+    }
+    cout<<endl;
+cout<<"  ";
+    for(int i=0;i<n;i++){
+        for(int j=0;j<4;j++){
+            cout<<" ";
+        }
+        if(i<n-1) cout<<"|";
+    } cout<<endl;
+
+    cout<<"0v";
+    for(int i=0;i<n;i++){
+            cout<<"----";
+        
+        
+        if(i<n-1) cout<<"|";
+    }
+    cout<<endl;
+
+    cout<<"-v";
+    for(int i=0;i<n;i++){
+        if(signal[i]==0){
+            cout<<"____";
+        }
+        else{
+            cout<<"    ";
+        }
+
+        if(i<n-1) cout<<"|";
+    }
+    cout<<endl;
+}
+//n
+void bipolar(string bits) {
+    int n = bits.length();
+    int signal[20];
+    int level = 1;
+
+    for(int i=0; i<n; i++) {
+        if(bits[i]=='0')
+            signal[i] = 0;
+        else {
+            signal[i] = level;
+            level = -level;
+        }
+    }
+
+    for(int i=0; i<n; i++)
+        cout << "        " << bits[i];
+    cout << endl;
+
+    cout << "+V   ";
+    for(int i=0; i<n; i++) {
+        if(signal[i]==1)
+            cout << "________";
+        else
+            cout << "        ";
+
+        if(i<n-1)
+            cout << "|";
+    }
+    cout << endl;
+
+    cout << "0V   ";
+    for(int i=0; i<n; i++) {
+        cout << "________";
+
+        if(i<n-1)
+            cout << "|";
+    }
+    cout << endl;
+
+    cout << "-V   ";
+    for(int i=0; i<n; i++) {
+        if(signal[i]==-1)
+            cout << "________";
+        else
+            cout << "        ";
+
+        if(i<n-1)
+            cout << "|";
+    }
+    cout << endl;
+}
+
+
+void differentialManchester(string bit){
+    int signal[20];
+    int level=1;
+
+    for(int i=0;i<bit.length();i++){
+        if(bit[i]=='0')
+            level=!level;
+
+        signal[i]=level;
+        level=!level;
+    }
+
+    cout<<"+V   ";
+    for(int i=0;i<bit.length();i++){
+        if(signal[i]==1)
+            cout<<"____";
+        else
+            cout<<"    ";
+
+        if(i<bit.length()-1)
+            cout<<"|";
+    }
+    cout<<endl;
+
+    cout<<"     ";
+    for(int i=0;i<bit.length();i++)
+        cout<<"    |    ";
+    cout<<endl;
+
+    cout<<"-V   ";
+    for(int i=0;i<bit.length();i++){
+        if(signal[i]==0)
+            cout<<"____";
+        else
+            cout<<"    ";
+
+        if(i<bit.length()-1)
+            cout<<"|";
+    }
+    cout<<endl;
+}
+
+
+void polarRZ(string bit){
+    cout<<"+V   ";
+    for(char b:bit){
+        if(b=='1')
+            cout<<"__  ";
+        else
+            cout<<"    ";
+        cout<<"|";
+    }
+    cout<<endl;
+
+    cout<<"0V   ";
+    for(char b:bit){
+        cout<<"  __";
+        cout<<"|";
+    }
+    cout<<endl;
+
+    cout<<"-V   ";
+    for(char b:bit){
+        if(b=='0')
+            cout<<"__  ";
+        else
+            cout<<"    ";
+        cout<<"|";
+    }
+    cout<<endl;
+}
+
+//main part
+int main() {
+    string bit;
+    cout<<"Enter binary number: ";
+    cin>>bit;
+
+    cout<<"\nUnipolar Encoding:\n";
+    unipolar(bit);
+    cout<<"\nNRZ-L Encoding:\n";
+    nrzl(bit);
+    cout<<"\nNRZ-I Encoding:\n";
+    nrzi(bit);
+    return 0;
+}
+
+///////assignment 2:
+/////// assignment 3: Hammings
+
+#include<iostream>
+#include<cstdlib>
+#include<ctime>
+using namespace std;
+int main(){
+    int data[20], code[30];
+    int m=0, r=0, n, j=0;
+    cout<<"Enter no of data bits: ";
+    cin>>m;
+    cout<<"Enter data bits: ";
+    for(int i=0; i<m; i++){
+        cin>>data[i];
+    }
+    while((1<<r)<(m+r+1)){
+        r++;
+    }
+    n=m+r;
+    for(int i=1; i<=n; i++) {
+        if((i & (i-1))==0){
+            code[i]=0;
+        }
+        else{
+            code[i]=data[j];
+            j++;
+        }}
+    for(int i=1; i<=n; i=i*2){
+        int parity=0;
+        for(int k=1; k<=n; k++){
+            if(k & i){
+                parity=parity^code[k];
+            }
+        }
+        code[i]=parity;
+    }
+    cout<<"\nno. of redundant bits: "<<r;
+    cout<<"\nRedundant bits:";
+    for(int i=1; i<=n; i=i*2){
+        cout<<"\nR"<<i<<" = "<<code[i];
+    }
+
+    cout<<"\n\nGenerated Hamming code: ";
+    for(int i=1; i<=n; i++){
+        cout<<code[i];
+    }
+    srand(time(0));
+    int choice;
+    cout<<"\n\nSimulate channel error? (1=Yes, 0=No): ";
+    cin>>choice;
+    if(choice==1){
+        int pos=rand()%n+1;
+        code[pos]=code[pos]^1;
+
+        cout<<"Channel changed bit position: "<<pos;
+    }
+    cout<<"\nReceived Hamming code: ";
+    for(int i=1; i<=n; i++){
+        cout<<code[i];
+    }
+   
+    int errorPos=0;
+    cout<<"\n\nRedundant bits at receiver:";
+    for(int i=1; i<=n; i=i*2) {
+        int parity=0;
+        for(int k=1; k<=n; k++){
+            if(k & i){
+                parity=parity^code[k];
+            }
+        }
+        cout<<"\nR"<<i<<" = "<<parity;
+
+        if(parity==1){
+            errorPos+=i;
+        }
+    }
+    if(errorPos!=0 && errorPos<=n){
+        cout<<"\n\nError detected at position: "<<errorPos;
+        code[errorPos]=code[errorPos]^1;
+        cout<<"\nError corrected successfully.";
+    }
+    else if(errorPos>n){
+        cout<<"\n\nInvalid error position detected.";
+    }
+    else{
+        cout<<"\n\nNo error detected.";
+    }
+    cout<<"\nCorrected Hamming code: ";
+    for(int i=1; i<=n; i++){
+        cout<<code[i];
+    }
+    cout<<endl;
+    return 0;
+}
+
+///////////assignment 4: CRC
+#include<iostream>
+using namespace std;
+
+int main(){
+    int frame[20], poly[10], data[20], rdata[20];
+    int n, m, error;
+    cout<<"Enter no of bits for frame: ";
+    cin>>n;
+    cout<<"Enter no of bits for polynomial generator: ";
+    cin>>m;
+    cout<<"\nEnter frame: ";
+    for(int i=0; i<n; i++){
+        cin>>frame[i];
+    }
+    for(int i=0; i<n; i++){
+        data[i]=frame[i];
+    }
+    cout<<"\nEnter generator polynomial: ";
+    for(int i=0; i<m; i++){
+        cin>>poly[i];
+    }
+    for(int i=n; i<n+m-1; i++){
+        frame[i]=0;
+    }
+    for(int i=0; i<n; i++){
+        if(frame[i]==1){
+            for(int j=0; j<m; j++){
+                frame[i+j]=frame[i+j]^poly[j];
+            }
+        }
+    }
+    cout<<"\nThe CRC bit obtained is: ";
+    for(int i=n; i<n+m-1; i++){
+        cout<<frame[i]<<" ";
+    }cout<<endl;
+    cout<<"\nThe sender sends: |";
+    for(int i=0; i<n; i++){
+        cout<<data[i]<<" ";
+        rdata[i]=data[i];
+    }
+    cout<<"|";
+    for(int i=n; i<n+m-1; i++){
+        rdata[i]=frame[i];
+        cout<<frame[i]<<" ";
+    }
+    cout<<"|"<<endl;
+    cout<<"\nEnter position to introduce error (0 for no error): ";
+    cin>>error;
+    int total=n+m-1;
+    if(error>=1 && error<=total){
+        rdata[error-1]=rdata[error-1]^1;
+        cout<<"\nError introduced at position: "<<error;
+    }
+    int check[20];
+    for(int i=0; i<total; i++){
+        check[i]=rdata[i];
+    }
+    for(int i=0; i<n; i++){
+        if(check[i]==1){
+            for(int j=0; j<m; j++){
+                check[i+j]=check[i+j]^poly[j];
+            }
+        }
+    }
+    cout<<"\n\nOn Receiver's side, received frame: ";
+    for(int i=0; i<total; i++){
+        cout<<rdata[i]<<" ";
+    }
+    bool found=false;
+    for(int i=n; i<total; i++){
+        if(check[i]==1){
+            found=true;
+        }
+    }
+    if(found==true)
+        cout<<"\n\nError found. Data not transmitted properly.";
+    else
+        cout<<"\n\nNo errors. Data transmitted successfully.";
+    return 0;
+}
+
+
+
+///////// assignment 5: 1bit arq
+
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class stopnwait_client {
+    public static void main(String args[]) throws Exception {
+        Socket s = new Socket("127.0.0.1", 3333);
+
+        DataInputStream din = new DataInputStream(s.getInputStream());
+        DataOutputStream dout = new DataOutputStream(s.getOutputStream());
+        Scanner sc = new Scanner(System.in);
+
+        s.setSoTimeout(6000);
+
+        int bit = 0;
+
+        System.out.print("Enter number of frames: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        for(int i = 0; i < n; i++) {
+            System.out.print("Enter data: ");
+            String data = sc.nextLine();
+
+            boolean ackReceived = false;
+
+            while(!ackReceived) {
+                try {
+                    System.out.println("Sending frame: " + bit);
+
+                    dout.writeUTF(data);
+                    dout.writeInt(bit);
+                    dout.flush();
+
+                    int ack = din.readInt();
+
+                    if(ack == bit) {
+                        System.out.println("ACK received: " + ack);
+                        ackReceived = true;
+                        bit = 1 - bit;
+                    }
+                    else {
+                        System.out.println("Wrong ACK. Resending frame...");
+                    }
+
+                } catch(SocketTimeoutException e) {
+                    System.out.println("Timeout! Resending frame...");
+                }
+            }
+        }
+
+        dout.writeUTF("END");
+        dout.writeInt(-1);
+        dout.flush();
+
+        s.close();
+        sc.close();
+    }
+}
+
+
+
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class stopnwait_server{
+    public static void main(String args[]) throws Exception {
+        ServerSocket ss = new ServerSocket(3333);
+        System.out.println("Waiting for client...");
+
+        Socket s = ss.accept();
+        s.setSoTimeout(6000);
+
+        DataInputStream din = new DataInputStream(s.getInputStream());
+        DataOutputStream dout = new DataOutputStream(s.getOutputStream());
+        Scanner sc = new Scanner(System.in);
+
+        int expectedBit = 0;
+
+        while(true) {
+            try {
+                String data = din.readUTF();
+                int bit = din.readInt();
+
+                if(bit == -1)
+                    break;
+
+                System.out.println("Received: " + data + " | Bit: " + bit);
+
+                if(bit != expectedBit) {
+                    System.out.println("Duplicate frame!");
+                    dout.writeInt(1 - expectedBit);
+                    dout.flush();
+                    continue;
+                }
+
+                System.out.print("Receive frame? (y/n): ");
+                String choice = sc.nextLine();
+
+                if(choice.equalsIgnoreCase("y")) {
+                    System.out.println("Frame accepted.");
+                    dout.writeInt(bit);
+                    dout.flush();
+                    expectedBit = 1 - expectedBit;
+                }
+                else {
+                    System.out.println("Frame lost. No ACK sent.");
+                }
+
+            } catch(SocketTimeoutException e) {
+                System.out.println("Timeout! Waiting for retransmission...");
+            }
+        }
+
+        din.close();
+        dout.close();
+        s.close();
+        ss.close();
+    }
+}
+
+
+//////////////assignment 6: Go back n wait
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+public class gbwclient {
+    public static void main(String args[]) throws Exception {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of frames: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Number of frames must be positive.");
+            sc.close();
+            return;
+        }
+
+        System.out.print("Enter number of sequence bits: ");
+        int m = sc.nextInt();
+
+        if (m < 1 || m > 20) {
+            System.out.println("Sequence bits must be between 1 and 20.");
+            sc.close();
+            return;
+        }
+
+        int seqCount = 1 << m;
+        int w = seqCount - 1;
+
+        System.out.println("\nSequence bits = " + m);
+        System.out.println("Sequence number space = " + seqCount);
+        System.out.println("Sequence numbers: 0 to " + (seqCount - 1));
+        System.out.println("Maximum window size = " + w);
+
+        try (Socket s = new Socket("127.0.0.1", 3333);
+             DataInputStream din = new DataInputStream(s.getInputStream());
+             DataOutputStream dout = new DataOutputStream(s.getOutputStream())) {
+
+            dout.writeInt(n);
+            dout.writeInt(w);
+            dout.writeInt(seqCount);
+            dout.flush();
+
+            int base = 0;
+            s.setSoTimeout(3000);
+
+            while (base < n) {
+                int next = Math.min(base + w, n);
+
+                for (int i = base; i < next; i++) {
+                    int seq = i % seqCount;
+                    System.out.println("Sending Frame " + i + " (Seq " + seq + ")");
+                    dout.writeInt(i);
+                    dout.writeInt(seq);
+                }
+                dout.flush();
+
+                while (base < next) {
+                    try {
+                        int ack = din.readInt();
+                        if (ack >= base && ack < next) {
+                            System.out.println("Received cumulative ACK: " + ack);
+                            base = ack + 1;
+                        }
+                    } catch (SocketTimeoutException e) {
+                        System.out.println("\nTIMEOUT!");
+                        System.out.println("Retransmitting all unacknowledged frames.");
+
+                        for (int i = base; i < next; i++) {
+                            int seq = i % seqCount;
+                            System.out.println("Retransmitting Frame " + i + " (Seq " + seq + ")");
+                            dout.writeInt(i);
+                            dout.writeInt(seq);
+                        }
+                        dout.flush();
+                    }
+                }
+
+                System.out.println("Window acknowledged. Next base = " + base);
+            }
+
+            dout.writeInt(-1);
+            dout.flush();
+            System.out.println("\nAll frames transmitted successfully.");
+        } catch (IOException e) {
+            System.out.println("Client error: " + e.getMessage());
+            System.out.println("Start gbwserver first.");
+        }
+
+        sc.close();
+    }
+}
+
+
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class gbwserver {
+    public static void main(String args[]) throws Exception {
+        try (ServerSocket ss = new ServerSocket(3333)) {
+            System.out.println("Waiting for sender...");
+
+            try (Socket s = ss.accept();
+                 DataInputStream din = new DataInputStream(s.getInputStream());
+                 DataOutputStream dout = new DataOutputStream(s.getOutputStream())) {
+
+                int n = din.readInt();
+                int w = din.readInt();
+                int seqCount = din.readInt();
+
+                System.out.println("Total frames: " + n);
+                System.out.println("Sequence number space: " + seqCount);
+                System.out.println("Window size: " + w);
+
+                int lostFrame = new Random().nextInt(n);
+                boolean lossDone = false;
+                int expected = 0;
+
+                System.out.println("Randomly selected Frame " + lostFrame + " for loss.");
+
+                while (true) {
+                    int frame = din.readInt();
+                    if (frame == -1) break;
+
+                    int seq = din.readInt();
+
+                    System.out.println("\nReceived Frame " + frame + " (Seq " + seq + ")");
+
+                    if (frame < 0 || frame >= n || seq != frame % seqCount) {
+                        System.out.println("Invalid frame discarded.");
+                    } else if (frame == lostFrame && !lossDone) {
+                        System.out.println("Frame " + frame + " LOST!");
+                        lossDone = true;
+                    } else if (frame == expected) {
+                        System.out.println("Frame accepted.");
+                        expected++;
+                    } else if (frame > expected) {
+                        System.out.println("Frame discarded (out of order).");
+                    } else {
+                        System.out.println("Duplicate frame received.");
+                    }
+
+                    int ack = expected - 1;
+                    dout.writeInt(ack);
+                    dout.flush();
+                    System.out.println("Cumulative ACK sent: " + ack);
+                }
+
+                System.out.println("\nAll frames received.");
+            }
+        } catch (IOException e) {
+            System.out.println("Server error: " + e.getMessage());
+        }
+    }
+}
+
+
+
+/////////////////////assignment 7 selective repeat:
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class srclient {
+    public static void main(String args[]) throws Exception {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of frames: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Number of frames must be positive.");
+            sc.close();
+            return;
+        }
+
+        System.out.print("Enter number of sequence bits: ");
+        int m = sc.nextInt();
+
+        if (m < 1 || m > 20) {
+            System.out.println("Sequence bits must be between 1 and 20.");
+            sc.close();
+            return;
+        }
+
+        int seqCount = 1 << m;
+        int w = seqCount / 2;
+
+        System.out.println("\nSequence bits = " + m);
+        System.out.println("Sequence number space = " + seqCount);
+        System.out.println("Sequence numbers: 0 to " + (seqCount - 1));
+        System.out.println("Maximum window size = " + w);
+
+        try (Socket s = new Socket("127.0.0.1", 3333);
+             DataInputStream din = new DataInputStream(s.getInputStream());
+             DataOutputStream dout = new DataOutputStream(s.getOutputStream())) {
+
+            dout.writeInt(n);
+            dout.writeInt(w);
+            dout.writeInt(seqCount);
+            dout.flush();
+
+            boolean acked[] = new boolean[n];
+            boolean sent[] = new boolean[n];
+            long timer[] = new long[n];
+            int base = 0, next = 0;
+            long timeout = 3000;
+            s.setSoTimeout(100);
+
+            while (base < n) {
+                while (next < n && next < base + w) {
+                    int seq = next % seqCount;
+                    System.out.println("Sending Frame " + next + " (Seq " + seq + ")");
+                    dout.writeInt(next);
+                    dout.writeInt(seq);
+                    dout.flush();
+
+                    sent[next] = true;
+                    timer[next] = System.currentTimeMillis() + timeout;
+                    next++;
+                }
+
+                try {
+                    int ack = din.readInt();
+
+                    if (ack >= 0 && ack < n && sent[ack] && !acked[ack]) {
+                        acked[ack] = true;
+                        System.out.println("Received individual ACK for Frame " + ack
+                                + " (Seq " + (ack % seqCount) + ")");
+                    }
+                } catch (SocketTimeoutException e) {
+                    // Check individual frame timers below.
+                }
+
+                long now = System.currentTimeMillis();
+
+                for (int i = base; i < next; i++) {
+                    if (sent[i] && !acked[i] && now >= timer[i]) {
+                        int seq = i % seqCount;
+                        System.out.println("TIMEOUT! Retransmitting only Frame "
+                                + i + " (Seq " + seq + ")");
+
+                        dout.writeInt(i);
+                        dout.writeInt(seq);
+                        dout.flush();
+
+                        timer[i] = System.currentTimeMillis() + timeout;
+                    }
+                }
+
+                while (base < n && acked[base]) {
+                    base++;
+                }
+            }
+
+            dout.writeInt(-1);
+            dout.flush();
+            System.out.println("\nAll frames transmitted successfully.");
+        } catch (IOException e) {
+            System.out.println("Client error: " + e.getMessage());
+            System.out.println("Start srserver first.");
+        }
+
+        sc.close();
+    }
+}
+
+
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class srserver {
+    public static void main(String args[]) throws Exception {
+        try (ServerSocket ss = new ServerSocket(3333)) {
+            System.out.println("Waiting for sender...");
+
+            try (Socket s = ss.accept();
+                 DataInputStream din = new DataInputStream(s.getInputStream());
+                 DataOutputStream dout = new DataOutputStream(s.getOutputStream())) {
+
+                int n = din.readInt();
+                int w = din.readInt();
+                int seqCount = din.readInt();
+
+                System.out.println("Total frames: " + n);
+                System.out.println("Sequence number space: " + seqCount);
+                System.out.println("Window size: " + w);
+
+                int lostFrame = new Random().nextInt(n);
+                boolean lossDone = false;
+                boolean received[] = new boolean[n];
+                int expected = 0;
+
+                System.out.println("Randomly selected Frame " + lostFrame + " for loss.");
+
+                while (true) {
+                    int frame = din.readInt();
+                    if (frame == -1) break;
+
+                    int seq = din.readInt();
+                    System.out.println("\nReceived Frame " + frame + " (Seq " + seq + ")");
+
+                    if (frame < 0 || frame >= n || seq != frame % seqCount) {
+                        System.out.println("Invalid frame discarded.");
+                        dout.writeInt(-1);
+                        dout.flush();
+                        continue;
+                    }
+
+                    if (frame == lostFrame && !lossDone) {
+                        System.out.println("Frame " + frame + " LOST!");
+                        lossDone = true;
+                        continue;
+                    }
+
+                    if (frame < expected) {
+                        System.out.println("Duplicate frame received.");
+                        dout.writeInt(frame);
+                        dout.flush();
+                        System.out.println("Individual ACK sent for Frame " + frame);
+                        continue;
+                    }
+
+                    if (frame >= expected + w) {
+                        System.out.println("Frame outside receiver window. Discarded.");
+                        dout.writeInt(-1);
+                        dout.flush();
+                        continue;
+                    }
+
+                    if (!received[frame]) {
+                        received[frame] = true;
+
+                        if (frame == expected) {
+                            System.out.println("Frame accepted.");
+                        } else {
+                            System.out.println("Out-of-order frame buffered.");
+                        }
+                    } else {
+                        System.out.println("Duplicate frame received.");
+                    }
+
+                    dout.writeInt(frame);
+                    dout.flush();
+                    System.out.println("Individual ACK sent for Frame " + frame);
+
+                    while (expected < n && received[expected]) {
+                        System.out.println("Frame " + expected + " delivered in order.");
+                        expected++;
+                    }
+                }
+
+                System.out.println("\nAll frames received.");
+            }
+        } catch (IOException e) {
+            System.out.println("Server error: " + e.getMessage());
+        }
+    }
+}
+
+///////////////////////assignment 8:
+ospf
+//////////////////// assignment 9: rip
+
+Command	Explanation
+enable	Enters privileged EXEC mode.
+configure terminal	Enters global configuration mode.
+hostname R1	Changes the router name to R1.
+interface g0/0	Enters GigabitEthernet 0/0 configuration.
+ip address 192.168.1.1 255.255.255.192	Assigns an IP address and subnet mask.
+no shutdown	Activates the router interface.
+exit	Returns to the previous configuration mode.
+show ip interface brief	Displays interface IP addresses and their status.
+show running-config	Displays the current router configuration.
+copy running-config startup-config	Saves the configuration.
+
+2. RIP configuration
+RIPv2
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 192.168.2.0
+exit
+
+
+Command	Explanation
+router rip	Enables RIP routing configuration.
+version 2	Enables RIP version 2.
+no auto-summary	Disables automatic classful route summarization.
+network 192.168.1.0	Advertises the connected network through RIP.
+show ip route	Displays the routing table.
+show ip protocols	Displays active routing protocol information.
+
+Remember: RIP uses hop count as its metric. Maximum usable hop count is 15; 16 means unreachable.
+3. OSPF configuration
+OSPFv2
+enable
+configure terminal
+router ospf 1
+network 192.168.1.0 0.0.0.63 area 0
+network 192.168.1.64 0.0.0.63 area 0
+exit
+
+
+Command	Explanation
+router ospf 1	Enables OSPF with process ID 1.
+network ... wildcard area 0	Advertises matching interfaces in OSPF area 0.
+show ip ospf neighbor	Displays neighbouring OSPF routers.
+show ip ospf	Displays OSPF process information.
+show ip route	Displays learned routes.
+
+Remember:
+- OSPF uses Dijkstra's Shortest Path First algorithm.
+- Its metric is cost, generally based on bandwidth.
+- Area 0 is the backbone area.
+- Wildcard mask is the inverse of subnet mask.
+4. Subnetting configuration
+Our Packet Tracer topology used:
+- Original network: 192.168.1.0/24
+- Borrowed bits: 2
+- New prefix: /26
+- Subnet mask: 255.255.255.192
+- Number of subnets: \(2^2 = 4\)
+- Usable hosts per subnet: \(2^6-2=62\)
+Router interface configuration:
+enable
+configure terminal
+
+interface g0/0
+ip address 192.168.1.1 255.255.255.192
+no shutdown
+exit
+
+interface g0/1
+ip address 192.168.1.65 255.255.255.192
+no shutdown
+exit
+
+interface g0/2
+ip address 192.168.1.129 255.255.255.192
+no shutdown
+exit
+
+
+Our subnet allocation:
+Subnet	Network address	Usable host range	Broadcast
+1	192.168.1.0/26	.1 – .62	.63
+2	192.168.1.64/26	.65 – .126	.127
+3	192.168.1.128/26	.129 – .190	.191
+4	192.168.1.192/26	.193 – .254	.255
+
+PC configuration: Desktop → IP Configuration → Enter IP address, subnet mask and default gateway.
+5. Testing commands
+Command	Explanation
+ping 192.168.1.2	Tests connectivity with another device.
+tracert 192.168.1.130	Displays the route taken to reach a destination.
+show ip route	Displays directly connected and learned routes.
+show ip interface brief	Checks whether interfaces are up or down.
+show running-config	Checks configured IP addresses and routing protocols.
+show ip route rip	Displays RIP-learned routes.
+show ip route ospf	Displays OSPF-learned routes.
+
+////////////////////////////// assignment 10: TCP - HELLO and File transfer and Assignment 11: TCP trigonometry and arithmetic 
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class tcpclient {
+    public static void main(String args[]) throws Exception {
+        Socket s = new Socket("127.0.0.1", 3333);
+        DataInputStream din = new DataInputStream(s.getInputStream());
+        DataOutputStream dout = new DataOutputStream(s.getOutputStream());
+        Scanner sc = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            System.out.println("1. Say Hello");
+            System.out.println("2. File Transfer");
+            System.out.println("3. arithmetic opn");
+            System.out.println("4. trigonometric function");
+            System.out.println("5. exit");
+            System.out.print("Enter choice: ");
+
+            int ch = Integer.parseInt(sc.nextLine());
+            dout.writeInt(ch);
+            dout.flush();
+
+            switch (ch) {
+                case 1:
+                    System.out.print("Enter message: ");
+                    String msg = sc.nextLine();
+                    dout.writeUTF(msg);
+                    dout.flush();
+                    System.out.println("Server: " + din.readUTF());
+                    break;
+
+                case 2:
+                    System.out.print("Enter filename: ");
+                    String filename = sc.nextLine();
+                    dout.writeUTF(filename);
+                    dout.flush();
+                    boolean exists = din.readBoolean();
+
+                    if (!exists) {
+                        System.out.println("File not found!!");
+                        break;
+                    }
+
+                    String receivedName = din.readUTF();
+                    long remaining = din.readLong();
+                    try (FileOutputStream fos = new FileOutputStream("received_" + receivedName)) {
+                        byte[] buffer = new byte[4096];
+                        while (remaining > 0) {
+                            int n = din.read(buffer, 0, (int) Math.min(buffer.length, remaining));
+                            if (n == -1) {
+                                throw new EOFException("Connection ended before file completed.");
+                            }
+                            fos.write(buffer, 0, n);
+                            remaining -= n;
+                        }
+                    }
+                    System.out.println("File received !!");
+                    break;
+
+                case 3:
+                    System.out.print("Enter n1: ");
+                    double a = Double.parseDouble(sc.nextLine());
+
+                    System.out.print("Enter n2: ");
+                    double b = Double.parseDouble(sc.nextLine());
+
+                    System.out.print("choose operator (+, -, *, /): ");
+                    char op = sc.nextLine().charAt(0);
+                    dout.writeDouble(a);
+                    dout.writeDouble(b);
+                    dout.writeChar(op);
+                    dout.flush();
+
+                    System.out.println("Server result: " + din.readUTF());
+                    break;
+
+                case 4:
+                    System.out.print("Enter angle in degrees: ");
+                    double angle =Double.parseDouble(sc.nextLine());
+                    System.out.println("1.sin");
+                    System.out.println("2.cos");
+                    System.out.println("3.tan");
+                    System.out.print("Enter choice: ");
+                    int trig = Integer.parseInt(sc.nextLine());
+                    dout.writeDouble(angle);
+                    dout.writeInt(trig);
+                    dout.flush();
+                    System.out.println("Server result: " + din.readUTF());
+                    break;
+
+                case 5:
+                    System.out.println("Disconnected.");
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice!");
+                    break;
+            }
+        }
+        din.close();
+        dout.close();
+        s.close();
+        sc.close();
+    }
+}
+
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+public class tcpserver {
+    public static void main(String args[]) throws Exception {
+        ServerSocket ss = new ServerSocket(3333);
+        System.out.println("Server waiting for client...");
+        Socket s = ss.accept();
+        System.out.println("Client connected!");
+        DataInputStream din=new DataInputStream(s.getInputStream());
+        DataOutputStream dout =new DataOutputStream(s.getOutputStream());
+        Scanner sc=new Scanner(System.in);
+        boolean running = true;
+        while (running) {
+            int ch = din.readInt();
+            switch (ch) {
+                case 1:
+                    String msg = din.readUTF();
+                    System.out.println("Client: " + msg);
+                    System.out.print("reply: ");
+                    String reply = sc.nextLine();
+                    dout.writeUTF(reply);
+                    dout.flush();
+                    break;
+
+                case 2:
+                    String filename = din.readUTF();
+                    File file = new File(filename);
+                    if (!file.isFile() || !file.canRead()) {
+                        dout.writeBoolean(false);
+                        dout.flush();
+                        System.out.println("file not found!");
+                        break;
+                    }
+                    dout.writeBoolean(true);
+                    dout.writeUTF(file.getName());
+                    dout.writeLong(file.length());
+                    try (FileInputStream fis = new FileInputStream(file)) {
+                        byte[] buffer = new byte[4096];
+                        int n;
+                        while ((n = fis.read(buffer)) != -1) {
+                            dout.write(buffer, 0, n);
+                        }
+                    }
+                    dout.flush();
+                    System.out.println("file sent!!!");
+                    break;
+                case 3:
+                    double a = din.readDouble();
+                    double b = din.readDouble();
+                    char op = din.readChar();
+                    double result;
+                    switch (op){
+                        case '+': result = a + b; break;
+                        case '-': result = a - b; break;
+                        case '*': result = a * b; break;
+                        case '/': result = a / b; break;
+                        default:
+                            dout.writeUTF("Error: Invalid operator!");
+                            dout.flush();
+                            System.out.println("Invalid operator!");
+                            break;
+                    }
+                    if (op == '+' || op == '-' || op == '*' || (op == '/' && b != 0)) {
+                        result = switch (op) {
+                            case '+' -> a + b;
+                            case '-' -> a - b;
+                            case '*' -> a * b;
+                            case '/' -> a / b;
+                            default -> 0;
+                        };
+                        System.out.println("Result = " + result);
+                        dout.writeUTF(String.valueOf(result));
+                        dout.flush();
+                    } break;
+                case 4:
+                    double angle = din.readDouble();
+                    int trig = din.readInt();
+                    double radians = Math.toRadians(angle);
+                    double value;
+                    switch (trig) {
+                        case 1: value = Math.sin(radians); break;
+                        case 2: value = Math.cos(radians); break;
+                        case 3: value = Math.tan(radians);
+                            break;
+                        default:
+                            dout.writeUTF("Error: Invalid choice!");
+                            dout.flush();
+                            System.out.println("Invalid choice!");
+                            break;
+                    }
+                    if (trig >= 1 && trig <= 3 && !(trig == 3 && Math.abs(Math.cos(radians)) < 1e-10)) {
+                        value = switch (trig) {
+                            case 1 -> Math.sin(radians);
+                            case 2 -> Math.cos(radians);
+                            case 3 -> Math.tan(radians);
+                            default -> 0;
+                        };
+                        System.out.println("Result = " + value);
+                        dout.writeUTF(String.valueOf(value));
+                        dout.flush();
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Client disconnected.");
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid menu choice!");
+                    break;
+            }
+        }
+        din.close();
+        dout.close();
+        s.close();
+        ss.close();
+        sc.close();
+    }}
+
+
+
+////////////////////////////assignment 12: TCP audio video transfer:
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class tcpclient12 {
+    public static void main(String args[]) throws Exception {
+        Socket s = new Socket("127.0.0.1", 3334);
+
+        DataInputStream din = new DataInputStream(s.getInputStream());
+        DataOutputStream dout = new DataOutputStream(s.getOutputStream());
+        Scanner sc = new Scanner(System.in);
+
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n1. Audio File Transfer");
+            System.out.println("2. Video File Transfer");
+            System.out.println("3. Exit");
+            System.out.print("Enter choice: ");
+
+            int ch = Integer.parseInt(sc.nextLine());
+            dout.writeInt(ch);
+            dout.flush();
+
+            switch (ch) {
+                case 1:
+                case 2:
+                    System.out.print("Enter filename on server: ");
+                    String filename = sc.nextLine();
+
+                    dout.writeUTF(filename);
+                    dout.flush();
+
+                    boolean exists = din.readBoolean();
+
+                    if (!exists) {
+                        System.out.println("File not found or invalid file type!");
+                        break;
+                    }
+
+                    String receivedName = din.readUTF();
+                    long remaining = din.readLong();
+
+                    try (FileOutputStream fos = new FileOutputStream("received_" + receivedName)) {
+                        byte[] buffer = new byte[4096];
+
+                        while (remaining > 0) {
+                            int n = din.read(buffer, 0,
+                                    (int) Math.min(buffer.length, remaining));
+
+                            if (n == -1) {
+                                throw new EOFException("Incomplete file received!");
+                            }
+
+                            fos.write(buffer, 0, n);
+                            remaining -= n;
+                        }
+                    }
+
+                    System.out.println("File received: received_" + receivedName);
+                    break;
+
+                case 3:
+                    System.out.println("Exiting...");
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+                    break;
+            }
+        }
+
+        din.close();
+        dout.close();
+        s.close();
+        sc.close();
+    }
+}
+
+
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class tcpserver12 {
+    public static void main(String args[]) throws Exception {
+        ServerSocket ss = new ServerSocket(3334);
+        System.out.println("Server waiting for client...");
+        Socket s = ss.accept();
+        System.out.println("Client connected!");
+
+        DataInputStream din = new DataInputStream(s.getInputStream());
+        DataOutputStream dout = new DataOutputStream(s.getOutputStream());
+
+        boolean running = true;
+
+        while (running) {
+            int ch = din.readInt();
+
+            switch (ch) {
+                case 1:
+                case 2:
+                    String filename = din.readUTF();
+                    File file = new File(filename);
+
+                    String ext = filename.substring(
+                            filename.lastIndexOf('.') + 1).toLowerCase();
+
+                    boolean correctType = ch == 1
+                            ? ext.matches("mp3|wav|aac|m4a|ogg|flac")
+                            : ext.matches("mp4|avi|mkv|mov|wmv|webm");
+
+                    if (!file.isFile() || !file.canRead() || !correctType) {
+                        dout.writeBoolean(false);
+                        dout.flush();
+                        System.out.println("File not found or invalid file type!");
+                        break;
+                    }
+
+                    dout.writeBoolean(true);
+                    dout.writeUTF(file.getName());
+                    dout.writeLong(file.length());
+
+                    try (FileInputStream fis = new FileInputStream(file)) {
+                        byte[] buffer = new byte[4096];
+                        int n;
+
+                        while ((n = fis.read(buffer)) != -1) {
+                            dout.write(buffer, 0, n);
+                        }
+                    }
+
+                    dout.flush();
+                    System.out.println("File sent: " + file.getName());
+                    break;
+
+                case 3:
+                    System.out.println("Client disconnected.");
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+                    break;
+            }
+        }
+
+        din.close();
+        dout.close();
+        s.close();
+        ss.close();
+    }
+}
+
+
+
+////////////////////////////////// assignment 13: UDP for file transfer
+import java.io.*;
+import java.net.*;
+public class receiver {
+    public static void main(String args[]) throws Exception {
+        DatagramSocket ds = new DatagramSocket(5000);
+        byte[] buffer = new byte[1024];
+        System.out.println("UDP Receiver waiting on port 5000...");
+        FileOutputStream fos = null;
+        int expected = 0;
+        InetAddress senderIP = null;
+        int senderPort = 0;
+        String fileName = "";
+        while (true) {
+            try {
+                DatagramPacket dp = new DatagramPacket(buffer, buffer.length);
+                ds.receive(dp);
+
+                senderIP = dp.getAddress();
+                senderPort = dp.getPort();
+                DataInputStream din = new DataInputStream( new ByteArrayInputStream(dp.getData(), 0, dp.getLength()));
+                int seq=din.readInt();
+                int type=din.readByte();
+                if (type==2 && seq==0) {
+                    if (fos !=null)
+                        fos.close();
+
+                    fileName=din.readUTF();
+                    fos = new FileOutputStream("received_" + new File(fileName).getName());
+                    expected = 1;
+                    System.out.println("Receiving: " + fileName);
+                    sendAck(ds, senderIP, senderPort, 0);
+                }
+                else if (type == 0 && fos != null) {
+                    if (seq == expected) {
+                        byte[] data = new byte[dp.getLength() - 5];
+                        din.readFully(data);
+                        fos.write(data);
+                        expected++;
+                    }
+                    if (seq < expected)
+                        sendAck(ds, senderIP, senderPort, seq);
+                }
+                else if (type == 1 && fos != null && seq == expected) {
+                    fos.close();
+                    fos = null;
+
+                    sendAck(ds, senderIP, senderPort, seq);
+                    System.out.println("File received: received_"
+                        + new File(fileName).getName());
+                    System.out.println("Transfer complete.");
+                }
+            }
+            catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
+    }
+
+    static void sendAck(DatagramSocket ds, InetAddress ip,
+                        int port, int seq) throws Exception {
+        ByteArrayOutputStream bout = new ByteArrayOutputStream();
+        DataOutputStream dout = new DataOutputStream(bout);
+
+        dout.writeInt(seq);
+        dout.writeByte(3);
+
+        byte[] data = bout.toByteArray();
+        ds.send(new DatagramPacket(data, data.length, ip, port));
+    }
+}
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+public class sender {
+    static DatagramSocket ds;
+    static InetAddress ip;
+    static int port = 5000;
+    public static void main(String args[]) throws Exception {
+        ds = new DatagramSocket();
+        ds.setSoTimeout(1000);
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter receiver IP address: ");
+        ip=InetAddress.getByName(sc.nextLine().trim());
+        while (true) {
+            System.out.print("Enter file path or exit: ");
+            String path = sc.nextLine().trim();
+            if (path.equalsIgnoreCase("exit"))
+                break;
+            if (path.startsWith("\"") && path.endsWith("\""))
+                path = path.substring(1, path.length() - 1);
+
+            File file = new File(path);
+
+            if (!file.isFile()) {
+                System.out.println("File not found.");
+                continue;
+            }
+            try {
+                sendPacket(0, 2, file.getName());
+
+                FileInputStream fis = new FileInputStream(file);
+                byte[] data = new byte[1000];
+                int len;
+                int seq = 1;
+                while ((len = fis.read(data)) != -1) {
+                    sendPacket(seq, 0, Arrays.copyOf(data, len));
+                    seq++;
+                }
+
+                fis.close();
+                sendPacket(seq, 1, new byte[0]);
+                System.out.println("File sent successfully: "
+                    + file.getName());
+            }
+            catch (Exception e) {
+                System.out.println("Transfer failed: " + e.getMessage());
+            }
+        }
+        ds.close();
+        sc.close();
+    }
+    static void sendPacket(int seq, int type, Object payload)
+            throws Exception {
+        ByteArrayOutputStream bout = new ByteArrayOutputStream();
+        DataOutputStream dout = new DataOutputStream(bout);
+        dout.writeInt(seq);
+        dout.writeByte(type);
+
+        if (type == 2)
+            dout.writeUTF((String) payload);
+        else
+            dout.write((byte[]) payload);
+
+        byte[] data = bout.toByteArray();
+        DatagramPacket dp = new DatagramPacket(data, data.length, ip, port);
+        for (int attempt = 1; attempt <= 10; attempt++) {
+            ds.send(dp);
+            try {
+                byte[] ack =new byte[5];
+                DatagramPacket ap=new DatagramPacket(ack, ack.length);
+                ds.receive(ap);
+
+                if (!ap.getAddress().equals(ip) || ap.getPort() != port)
+                    continue;
+                DataInputStream din = new DataInputStream(new ByteArrayInputStream(ap.getData(), 0, ap.getLength()));
+                if (din.readInt() == seq && din.readByte() == 3)
+                    return;
+            }
+            catch (SocketTimeoutException e) {
+                if (attempt == 10)
+                    throw new IOException("ACK not received for packet " + seq);
+            }
+        }
+    }
+}
+
+////////////////assignment 14- protocol pcket analysis:
+
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <map>
+using namespace std;
+
+int main() {
+    ifstream file("protocol.csv");
+    map<string, int> counts;
+    string line;
+
+    getline(file, line); // Skip header
+
+    while (getline(file, line)) {
+        stringstream ss(line);
+        string field;
+        string protocol;
+
+        for (int i = 0; i <= 4; i++) {
+            getline(ss, field, ',');
+            if (i == 4)
+                protocol = field;
+        }
+
+        if (!protocol.empty()) {
+            counts[protocol]++;
+        }
+    }
+
+    cout << "Final Protocol Counts:\n";
+
+    for (auto entry : counts) {
+        cout << entry.first << " : " << entry.second << endl;
+    }
+
+    file.close();
+    return 0;
+}
+
+/////////////////////////////////////assignment 15: subnetting
+1. Choose network: Example 192.168.1.0/24.
+2. Calculate subnets: Borrow bits according to required subnets.
+   - 2 borrowed bits → \(2^2 = 4\) subnets.
+3. Find new subnet mask:
+   - /24 + 2 = /26
+   - 255.255.255.192
+4. Calculate block size:
+   - 256 - 192 = 64
+5. Find subnet ranges:
+   - .0 – .63
+   - .64 – .127
+   - .128 – .191
+   - .192 – .255
+6. Create topology: Add router, switches and PCs.
+7. Configure router interfaces:
+   enable
+   configure terminal
+   interface g0/0
+   ip address 192.168.1.1 255.255.255.192
+   no shutdown
+   exit
+8. Configure PCs: Desktop → IP Configuration.
+   - Assign unique IP addresses.
+   - Enter subnet mask.
+   - Enter default gateway (router interface IP).
+9. Repeat for other subnets and router interfaces.
+10. Test connectivity: Open PC Command Prompt:
+ping 192.168.1.66
+
+
+Viva formula revision
+- Number of subnets = \(2^s\)
+- Usable hosts = \(2^h-2\)
+- New prefix = Original prefix + borrowed bits
+- Block size = \(256 -\) subnet mask octet
+Our practical: /24 → /26, 4 subnets, 62 usable hosts per subnet.
+
+enable
+configure terminal
+
+interface g0/0
+ip address 192.168.1.1 255.255.255.192
+no shutdown
+exit
+
+interface g0/1
+ip address 192.168.1.65 255.255.255.192
+no shutdown
+exit
+
+interface g0/2
+ip address 192.168.1.129 255.255.255.192
+no shutdown
+exit
+
+
+////////////////////////////////assignment 16:
+import java.net.*;
+import java.util.*;
+public class dnslookup {
+    public static void main(String args[]) {
+        Scanner sc=new Scanner(System.in);
+        try {
+            int ch;
+            String input;
+            do {
+                System.out.println("\n1. URL to IP Address");
+                System.out.println("2. IP Address to URL");
+                System.out.println("Type exit to quit.");
+                System.out.print("Enter choice: ");
+                input = sc.nextLine();
+
+                if(input.equalsIgnoreCase("exit"))
+                    break;
+                ch=Integer.parseInt(input);
+                if(ch==1){
+                    System.out.print("Enter URL: ");
+                    input =sc.nextLine();
+                    if(input.equalsIgnoreCase("exit"))
+                        break;
+                    InetAddress address= InetAddress.getByName(input);
+                    System.out.println("IP Address: " + address.getHostAddress());
+                }
+                else if(ch==2) {
+                    System.out.print("Enter IP Address: ");
+                    input = sc.nextLine();
+                    if(input.equalsIgnoreCase("exit"))
+                        break;
+                    InetAddress address = InetAddress.getByName(input);
+                    System.out.println("URL/Hostname: " + address.getCanonicalHostName());
+                }
+                else{
+                    System.out.println("Invalid choice.");
+                }
+            }while(true);
+            System.out.println("Program exited.");
+        }
+        catch(Exception e){
+            System.out.println("DNS lookup failed: " + e.getMessage());
+        }
+        sc.close();
+    }
+}
+
+
+/////////////////////////////assignment 17: same as 14
+////////////////////////////assignment 18: Multiple clients in TCP:
+ 
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class multiplec {
+    public static void main(String args[]) throws Exception {
+        Socket s = new Socket("127.0.0.1", 3333);
+        DataInputStream din = new DataInputStream(s.getInputStream());
+        DataOutputStream dout = new DataOutputStream(s.getOutputStream());
+        Scanner sc = new Scanner(System.in);
+        new Thread(() -> {
+            try {
+                while(true) {
+                    System.out.println("\n" + din.readUTF());
+                    System.out.print("Enter message: ");
+                }
+            } catch(Exception e) {
+                System.out.println("Disconnected from server.");
+            }
+        }).start();
+
+        while(true) {
+            String msg = sc.nextLine();
+            dout.writeUTF(msg);
+            dout.flush();
+
+            if(msg.equals("exit"))
+                break;
+        }
+        s.close();
+        sc.close();
+    }
+}
+
+
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class multiples {
+    static ArrayList<DataOutputStream> clients = new ArrayList<>();
+    static void broadcast(String msg) {
+        for(DataOutputStream dout : clients) {
+            try {
+                dout.writeUTF("SERVER: " + msg);
+                dout.flush();
+            } catch(Exception e) {}
+        }
+    }
+    public static void main(String args[]) throws Exception {
+        ServerSocket ss = new ServerSocket(3333);
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Waiting for clients...");
+
+        new Thread(() -> {
+            while(true) {
+                broadcast(sc.nextLine());
+            }
+        }).start();
+        int count = 0;
+        while(true) {
+            Socket s = ss.accept();
+            int clientNo = ++count;
+
+            System.out.println("Client " + clientNo + " connected!");
+
+            DataInputStream din = new DataInputStream(s.getInputStream());
+            DataOutputStream dout = new DataOutputStream(s.getOutputStream());
+            clients.add(dout);
+
+            new Thread(() -> {
+                int msgCount = 0;
+                try {
+                    while(true) {
+                        String msg = din.readUTF();
+
+                        if(msg.equals("exit"))
+                            break;
+
+                        System.out.println("Client " + clientNo + ": " + msg);
+                        dout.writeUTF("ACK" + (++msgCount));
+                        dout.flush();
+                    }
+                } catch(Exception e) {}
+
+                clients.remove(dout);
+                try {
+                    s.close();
+                } catch(Exception e) {}
+
+                System.out.println("Client " + clientNo + " disconnected!");
+            }).start();
+        }
+    }
+}
+
+
+////////////////////////////assignment 19: Multiple clients in UDP:
+
+
+import java.net.*;
+import java.util.*;
+
+public class UDPClient {
+    public static void main(String[] args) throws Exception {
+        DatagramSocket ds = new DatagramSocket();
+        InetAddress ip = InetAddress.getByName("127.0.0.1");
+        Scanner sc = new Scanner(System.in);
+
+        // Receive messages from server
+        Thread t = new Thread(() -> {
+            try {
+                while(true) {
+                    byte[] buffer = new byte[1024];
+                    DatagramPacket dp = new DatagramPacket(buffer, buffer.length);
+                    ds.receive(dp);
+
+                    String msg = new String(dp.getData(), 0, dp.getLength());
+                    System.out.println("\n" + msg);
+                    System.out.print("Enter message: ");
+                }
+            } catch(Exception e) {
+                if(!ds.isClosed())
+                    System.out.println("Disconnected from server.");
+            }
+        });
+        t.start();
+
+        // Send messages to server
+        System.out.print("Enter message: ");
+
+        while(true) {
+            String msg = sc.nextLine();
+            byte[] data = msg.getBytes();
+
+            DatagramPacket dp = new DatagramPacket(data, data.length, ip, 3333);
+            ds.send(dp);
+
+            if(msg.equals("exit"))
+                break;
+        }
+
+        ds.close();
+        sc.close();
+    }
+}
+
+
+import java.net.*;
+import java.util.*;
+public class UDPServer {
+    static DatagramSocket ds;
+    static ArrayList<Client> clients = new ArrayList<>();
+    static int count = 0;
+
+    static class Client {
+        InetAddress ip;
+        int port, msgCount = 0;
+        int clientNo;
+
+        Client(InetAddress ip, int port) {
+            this.ip = ip;
+            this.port = port;
+            clientNo = ++count;
+        }
+    }
+
+    static void send(String msg, InetAddress ip, int port) throws Exception {
+        byte[] data = msg.getBytes();
+        ds.send(new DatagramPacket(data, data.length, ip, port));
+    }
+
+    static void broadcast(String msg) {
+        synchronized(clients) {
+            for(Client c : clients) {
+                try {
+                    send("SERVER: " + msg, c.ip, c.port);
+                } catch(Exception e) {
+                    System.out.println("Broadcast failed!");
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        ds = new DatagramSocket(3333);
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("UDP Server waiting for clients...");
+
+        new Thread(() -> {
+            while(true) {
+                broadcast(sc.nextLine());
+            }
+        }).start();
+
+        while(true) {
+            byte[] buffer = new byte[1024];
+            DatagramPacket dp = new DatagramPacket(buffer, buffer.length);
+            ds.receive(dp);
+
+            String msg = new String(dp.getData(), 0, dp.getLength());
+
+            Client c = null;
+
+            synchronized(clients) {
+                for(Client x : clients) {
+                    if(x.ip.equals(dp.getAddress()) && x.port == dp.getPort()) {
+                        c = x;
+                        break;
+                    }
+                }
+
+                if(c == null) {
+                    c = new Client(dp.getAddress(), dp.getPort());
+                    clients.add(c);
+                    System.out.println("Client " + c.clientNo + " connected!");
+                }
+
+                if(msg.equals("exit")) {
+                    clients.remove(c);
+                }
+            }
+
+            if(msg.equals("exit")) {
+                System.out.println("Client " + c.clientNo + " disconnected!");
+                continue;
+            }
+
+            System.out.println("Client " + c.clientNo + ": " + msg);
+            send("ACK" + (++c.msgCount), c.ip, c.port);
+        }
+    }
+}
+
